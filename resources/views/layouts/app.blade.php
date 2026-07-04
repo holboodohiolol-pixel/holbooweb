@@ -1,36 +1,93 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holboo Web</title>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <style>
+        .navbar{
+            background:#fff;
+            box-shadow:0 2px 10px rgba(0,0,0,.08);
+        }
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+        .navbar-brand{
+            font-size:24px;
+            font-weight:bold;
+        }
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+        .nav-link{
+            font-weight:500;
+            margin:0 10px;
+        }
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+        .contact-btn{
+            background:#0d6efd;
+            color:white;
+            border-radius:5px;
+            padding:10px 20px;
+            text-decoration:none;
+        }
+
+        .hero{
+            padding:120px 0;
+            background:#f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            HOLBOO WEB
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Нүүр</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/brands">Брэндүүд</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Категори</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Үйлчилгээ</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Холбоо барих</a>
+                </li>
+            </ul>
+
+            <a href="#" class="contact-btn">
+                Холбогдох
+            </a>
+
         </div>
-    </body>
+    </div>
+</nav>
+
+@yield('content')
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>
