@@ -15,7 +15,7 @@ class BrandController extends Controller
 
     public function show($id)
     {
-        $brand = Brand::with('categories')->findOrFail($id);
+        $brand = Brand::with('categories.products')->findOrFail($id);
 
         return view('brand.show', compact('brand'));
     }
